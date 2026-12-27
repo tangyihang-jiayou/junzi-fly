@@ -9,7 +9,7 @@
   const startBtn = button('start',icon('play')+'开颠！','pill primary','开始颠锅')
   const homeBtn = button('back',icon('homeIcon'),'disc','回到首页')
   const stats = data=>'<div class="stats">'+data.map(([val,key])=>'<div><b>'+val+'</b>'+key+'</div>').join('')+'</div>'
-  const img = (id,k='')=>'<img class="'+k+'" src="assets/art/'+id+'.webp" alt="">'
+  const img = (id,k='')=>'<img class="'+k+'" src="'+(window.ART?.[id]||'assets/art/'+id+'.webp')+'" alt="">'
   const card = (title,body,close=true)=>'<div class="paper">'+(close?x:'')+'<h2>'+title+'</h2>'+body+'</div>'
   const site='https://tangyihang-jiayou.github.io/junzi-fly/'
   let record = {score:0,hits:0,streak:0,games:0,skin:0}
@@ -187,10 +187,13 @@
     else if(a.startsWith('skin')&&a!=='skins'){
       const i=Number(a.slice(4)),[id,name,min]=costumes[i]
       if(min>record.hits)return toast('单局再多颠 '+(min-record.hits)+' 下就能解锁')
-      record.skin=i;skin=id;save()
-      toast('换上了'+name)
-      close()
-      kick=1
+      Painter.load(id).then(()=>{
+        if(panelType!=='skins')return
+        record.skin=i;skin=id;save()
+        toast('换上了'+name)
+        close()
+        kick=1
+      }).catch(()=>toast('加载失败，请重试'))
     }else if(['skins','record','help'].includes(a))menu(a)
   }
   root.addEventListener('click',e=>{

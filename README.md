@@ -6,4 +6,4 @@
 
 单局颠到 6、15、30 下解锁新造型。结算时保存竖版战报，朋友扫码就能挑战这个分数。成绩和造型只保存在本机浏览器。
 
-原生 JavaScript 与 Canvas，打开 `index.html` 即可玩。用 `node --test tests/game.test.cjs` 跑测试，用 `node tools/offline.cjs` 生成单文件离线版。
+原生 JavaScript 与 Canvas。开发时直接打开 `game.html`。运行 `node --test tests/game.test.cjs` 测试，运行 `node tools/build.cjs` 同时生成线上首页 `index.html` 和单文件离线版。

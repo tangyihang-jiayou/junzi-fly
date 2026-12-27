@@ -17,7 +17,7 @@
         delete art[id];reject(Error(id))
       }
     })
-    a.src='assets/art/'+id+'.webp'
+    a.src=window.ART?.[id]||'assets/art/'+id+'.webp'
     return a.ready
   }
   function scene(id) {
@@ -456,8 +456,9 @@
   }
   async function ready(skin){
     resize()
-    await Promise.all(['hero',skin,'blue','gull','wok','logo','chili',wide?'day-wide':'day'].map(load))
-    ;['cry','aqua','king','cosmo',wide?'dusk-wide':'dusk',wide?'night-wide':'night'].forEach(id=>load(id).catch(()=>{}))
+    await Promise.all(['hero',skin,'blue','gull','wok','logo','chili'].map(load))
+    const later=['cry',wide?'dusk-wide':'dusk',wide?'night-wide':'night']
+    later.forEach((id,i)=>setTimeout(()=>load(id).catch(()=>{}),350+i*1100))
   }
-  window.Painter={frame, effect, ready, reset, scene, resize, poster, toX:x=>(x-left)/sx}
+  window.Painter={load,frame, effect, ready, reset, scene, resize, poster, toX:x=>(x-left)/sx}
 })()

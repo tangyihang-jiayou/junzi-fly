@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08aae7">
+<meta name="description" content="云南颠锅大赛！接住会飞的菌子，撞翻红嘴鸥，召唤蹦迪小蓝人。一根手指，看你能颠到哪一站。">
+<meta property="og:title" content="菌子飞了！｜云南颠锅大赛">
+<meta property="og:image" content="https://tangyihang-jiayou.github.io/junzi-fly/assets/cover.jpg">
+<title>菌子飞了！｜云南颠锅大赛</title>
+<link rel="icon" href="assets/art/icon.webp">
+<link rel="preload" href="assets/art/logo.webp" as="image">
+<link rel="preload" href="assets/art/hero.webp" as="image">
+<link rel="stylesheet" href="src/game.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+ <symbol id="speaker" viewBox="0 0 32 32"><path d="M3 11h5l8-6v22l-8-6H3z" fill="currentColor"/><path d="M21 10q5 6 0 12m4-17q9 11 0 22" fill="none"/></symbol>
+ <symbol id="mute" viewBox="0 0 32 32"><path d="M3 11h5l8-6v22l-8-6H3z" fill="currentColor"/><path d="m21 12 8 8m0-8-8 8"/></symbol>
+ <symbol id="shirt" viewBox="0 0 36 36"><path d="M12 4 2 10l4 9 4-2v14h16V17l4 2 4-9-10-6q-1 5-6 5t-6-5Z" fill="#08c6f7"/><path d="m10 27 16 0v4H10z" fill="#068ad3" stroke="none"/><path d="m14 17 3 1 2-4 1 4 4 1-4 2v4l-3-3-4 1 2-4Z" fill="#fff2b7" stroke="none"/><path d="M12 4 2 10l4 9 4-2v14h16V17l4 2 4-9-10-6q-1 5-6 5t-6-5Z" fill="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 32 32"><rect x="6" y="5" width="6" height="22" rx="1" fill="currentColor"/><rect x="20" y="5" width="6" height="22" rx="1" fill="currentColor"/></symbol>
+ <symbol id="trophy" viewBox="0 0 36 36"><path d="M10 7H2q0 12 11 12m13-12h8q0 12-11 12" fill="#ffd428"/><path d="M15 19h6v9h-6Z" fill="#ff9221"/><path d="M8 4h20q0 19-10 19T8 4Z" fill="#ffca13"/><path d="M13 8q0 6 2 8" stroke="#fffed3" fill="none"/><path d="M11 27h14l2 5H9Z" fill="#ff9420"/></symbol>
+ <symbol id="play" viewBox="0 0 30 32"><path d="M5 4q0-3 3-1L26 14q3 2 0 4L8 29q-3 2-3-1Z" fill="currentColor"/></symbol>
+ <symbol id="close" viewBox="0 0 32 32"><path d="m8 8 16 16m-16 0L24 8" stroke-width="5"/></symbol>
+ <symbol id="again" viewBox="0 0 32 32"><path d="M6 14a11 11 0 1 1 2 9M4 6l1 9 9-1" fill="none" stroke-width="4"/></symbol>
+ <symbol id="homeIcon" viewBox="0 0 32 32"><path d="m2 15 14-12 14 12h-4v13h-7V18h-6v10H6V15Z" fill="#ff8e37"/></symbol>
+ <symbol id="saveIcon" viewBox="0 0 32 32"><path d="M16 3v17m-7-7 7 7 7-7M5 20v7h22v-7" fill="none" stroke-width="3.5"/></symbol>
+</defs>
+</svg>
+<main id="game" data-page="loading">
+ <div id="land" aria-hidden="true"></div>
+ <canvas id="view" aria-label="菌子飞了！用手指或鼠标左右移动炒锅，也可以按方向键。"></canvas>
+ <div id="loading"><img src="assets/art/icon.webp" alt=""><span>正在热锅…</span></div>
+ <header>
+  <button class="best pill" data-act="record" aria-label="查看个人纪录"><svg><use href="#trophy"/></svg><span>最高分</span><b id="best">0</b></button>
+  <button class="disc" id="sound" data-act="sound" aria-label="关闭声音"><svg><use href="#speaker"/></svg></button>
+  <button class="disc" id="pauseBtn" data-act="pause" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+ </header>
+ <div id="home">
+  <h1 class="sr">菌子飞了！云南颠锅大赛</h1>
+  <div class="dock">
+   <button class="side" data-act="skins"><i class="disc"><svg><use href="#shirt"/></svg></i><span>换菌</span></button>
+   <button class="pill primary" data-act="start" id="start"><svg><use href="#play"/></svg>开始颠锅</button>
+   <button class="side" data-act="help"><i class="disc">?</i><span>玩法</span></button>
+  </div>
+  <div id="tagline">左右滑动，别让菌子落地！</div>
+ </div>
+ <section id="shade" hidden>
+  <div id="panel" role="dialog" aria-modal="true"></div>
+ </section>
+ <div class="sr" id="announce" aria-live="polite"></div>
+ <div id="toast" role="status"></div>
+</main>
+<script src="src/sound.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/vendor/qr.js"></script>
+<script src="src/draw.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
